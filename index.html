@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaki Al-Sammak — Fine Seafood</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">Zaki<span>Al-Sammak</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+    </ul>
+    <button class="cart-btn" onclick="openCart()">
+      Cart &nbsp;🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="fish-float">🐟</div>
+    <div class="fish-float">🐠</div>
+    <div class="fish-float">🦐</div>
+
+    <p class="hero-eyebrow">Est. 1987 &nbsp;·&nbsp; Fresh From The Atlantic</p>
+    <h1 class="hero-title">From Ocean<br><em>To Table.</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Where the sea meets refined dining — hand-selected daily catches, prepared with reverence,
+      served with grace.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scroll</span>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="menu-header">
+      <div class="section-label">The Menu</div>
+      <h2 class="menu-title">Today's <em>Finest Catches</em></h2>
+      <p class="menu-desc">Every dish is a tribute to the sea — seasonal, sustainable, and spectacular.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="switchTab('starters',this)">Starters</button>
+      <button class="tab-btn" onclick="switchTab('mains',this)">Mains</button>
+      <button class="tab-btn" onclick="switchTab('specials',this)">Specials</button>
+      <button class="tab-btn" onclick="switchTab('drinks',this)">Drinks</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-category active" id="cat-starters">
+        <div class="menu-card">
+          <div class="card-emoji">🦪</div>
+          <div class="card-name">Oysters Rockefeller</div>
+          <div class="card-desc">Six freshly shucked oysters on a bed of rock salt with wilted spinach, fine herbs, and
+            a Pernod cream glaze.</div>
+          <div class="card-footer"><span class="card-price">$24.00</span><button class="add-btn"
+              onclick="addToCart('Oysters Rockefeller',24,'🦪')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍤</div>
+          <div class="card-name">Crispy Calamari</div>
+          <div class="card-desc">Lightly dusted rings with sea salt, lemon-zest aioli, and a smoky paprika dipping
+            sauce.</div>
+          <div class="card-footer"><span class="card-price">$18.00</span><button class="add-btn"
+              onclick="addToCart('Crispy Calamari',18,'🍤')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🦀</div>
+          <div class="card-name">Maryland Crab Bisque</div>
+          <div class="card-desc">Velvety bisque with sherry cream, fresh chives, and a gentle touch of Old Bay
+            seasoning.</div>
+          <div class="card-footer"><span class="card-price">$16.00</span><button class="add-btn"
+              onclick="addToCart('Maryland Crab Bisque',16,'🦀')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🐟</div>
+          <div class="card-name">Ahi Tuna Tartare</div>
+          <div class="card-desc">Sashimi-grade tuna with avocado, sesame, cucumber brunoise, and ponzu on wonton crisps.
+          </div>
+          <div class="card-footer"><span class="card-price">$22.00</span><button class="add-btn"
+              onclick="addToCart('Ahi Tuna Tartare',22,'🐟')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍶</div>
+          <div class="card-name">Smoked Salmon Rillettes</div>
+          <div class="card-desc">House-smoked Atlantic salmon blended with crème fraîche, dill, and capers on toasted
+            brioche.</div>
+          <div class="card-footer"><span class="card-price">$19.00</span><button class="add-btn"
+              onclick="addToCart('Smoked Salmon Rillettes',19,'🍶')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🥗</div>
+          <div class="card-name">Scallop Crudo</div>
+          <div class="card-desc">Thinly sliced hand-dived scallops with Sicilian olive oil, yuzu, fennel fronds, and
+            Maldon salt.</div>
+          <div class="card-footer"><span class="card-price">$21.00</span><button class="add-btn"
+              onclick="addToCart('Scallop Crudo',21,'🥗')">Add +</button></div>
+        </div>
+      </div>
+
+      <div class="menu-category" id="cat-mains">
+        <div class="menu-card">
+          <div class="card-emoji">🐡</div>
+          <div class="card-name">Pan-Seared Sea Bass</div>
+          <div class="card-desc">Chilean sea bass with beurre blanc, tender asparagus tips, and a saffron-infused potato
+            purée.</div>
+          <div class="card-footer"><span class="card-price">$48.00</span><button class="add-btn"
+              onclick="addToCart('Pan-Seared Sea Bass',48,'🐡')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🦞</div>
+          <div class="card-name">Whole Grilled Lobster</div>
+          <div class="card-desc">Atlantic lobster split and charcoal-grilled with Normandy herb butter and hand-cut
+            pommes frites.</div>
+          <div class="card-footer"><span class="card-price">$72.00</span><button class="add-btn"
+              onclick="addToCart('Whole Grilled Lobster',72,'🦞')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍣</div>
+          <div class="card-name">Cedar-Planked Salmon</div>
+          <div class="card-desc">Miso-glazed salmon slow-roasted on cedar with bok choy, shiitake dashi, and pickled
+            ginger.</div>
+          <div class="card-footer"><span class="card-price">$38.00</span><button class="add-btn"
+              onclick="addToCart('Cedar-Planked Salmon',38,'🍣')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🐙</div>
+          <div class="card-name">Grilled Octopus</div>
+          <div class="card-desc">Slow-braised then charred octopus with Catalan romesco, smoked potato, and micro herbs.
+          </div>
+          <div class="card-footer"><span class="card-price">$42.00</span><button class="add-btn"
+              onclick="addToCart('Grilled Octopus',42,'🐙')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🦐</div>
+          <div class="card-name">King Prawn Linguine</div>
+          <div class="card-desc">Sautéed tiger prawns with bronze linguine, bisque sauce, cherry tomatoes, and fresh
+            tarragon.</div>
+          <div class="card-footer"><span class="card-price">$36.00</span><button class="add-btn"
+              onclick="addToCart('King Prawn Linguine',36,'🦐')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🐠</div>
+          <div class="card-name">Whole Roasted Turbot</div>
+          <div class="card-desc">Line-caught turbot roasted on the bone with capers, brown butter, samphire, and
+            heritage tomatoes.</div>
+          <div class="card-footer"><span class="card-price">$58.00</span><button class="add-btn"
+              onclick="addToCart('Whole Roasted Turbot',58,'🐠')">Add +</button></div>
+        </div>
+      </div>
+
+      <div class="menu-category" id="cat-specials">
+        <div class="menu-card">
+          <div class="card-emoji">🦑</div>
+          <div class="card-name">Neptune's Grand Platter</div>
+          <div class="card-desc">A feast for two: half lobster, king prawns, oysters, diver scallops, crab claws, and
+            caviar blinis.</div>
+          <div class="card-footer"><span class="card-price">$120.00</span><button class="add-btn"
+              onclick="addToCart('Neptune\'s Grand Platter',120,'🦑')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🌊</div>
+          <div class="card-name">Chef's Tasting Menu</div>
+          <div class="card-desc">Seven curated courses by Chef Laurent — the full ocean-to-table journey, paired with
+            sommelier selections.</div>
+          <div class="card-footer"><span class="card-price">$95.00</span><button class="add-btn"
+              onclick="addToCart('Chef\'s Tasting Menu',95,'🌊')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🐚</div>
+          <div class="card-name">Yuzu Scallop Ceviche</div>
+          <div class="card-desc">Hand-dived scallops cured in yuzu and tiger's milk with habanero, coconut cream, and
+            crispy quinoa.</div>
+          <div class="card-footer"><span class="card-price">$34.00</span><button class="add-btn"
+              onclick="addToCart('Yuzu Scallop Ceviche',34,'🐚')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🥄</div>
+          <div class="card-name">Caviar Service</div>
+          <div class="card-desc">30g Oscietra caviar with warm blinis, crème fraîche, shallot, and egg mimosa. A
+            timeless indulgence.</div>
+          <div class="card-footer"><span class="card-price">$85.00</span><button class="add-btn"
+              onclick="addToCart('Caviar Service',85,'🥄')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🦀</div>
+          <div class="card-name">Whole Steamed Crab</div>
+          <div class="card-desc">Cornish brown crab steamed to order, served with drawn butter, lemon gel, and sourdough
+            soldiers.</div>
+          <div class="card-footer"><span class="card-price">$65.00</span><button class="add-btn"
+              onclick="addToCart('Whole Steamed Crab',65,'🦀')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍱</div>
+          <div class="card-name">Omakase Box</div>
+          <div class="card-desc">Chef's daily selection of sashimi, nigiri, and hand rolls — premium Tsukiji-sourced
+            fish, for two to share.</div>
+          <div class="card-footer"><span class="card-price">$78.00</span><button class="add-btn"
+              onclick="addToCart('Omakase Box',78,'🍱')">Add +</button></div>
+        </div>
+      </div>
+
+      <div class="menu-category" id="cat-drinks">
+        <div class="menu-card">
+          <div class="card-emoji">🥂</div>
+          <div class="card-name">Neptune's Spritz</div>
+          <div class="card-desc">Our house signature: Aperol, aged prosecco, a sea-salt tincture, and a fresh sprig of
+            coastal dill.</div>
+          <div class="card-footer"><span class="card-price">$14.00</span><button class="add-btn"
+              onclick="addToCart('Neptune\'s Spritz',14,'🥂')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍷</div>
+          <div class="card-name">Chablis Premier Cru</div>
+          <div class="card-desc">William Fèvre Montée de Tonnerre — mineral, precise, and luminously citrus. The perfect
+            seafood companion.</div>
+          <div class="card-footer"><span class="card-price">$22.00</span><button class="add-btn"
+              onclick="addToCart('Chablis Premier Cru',22,'🍷')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍸</div>
+          <div class="card-name">Coastal Martini</div>
+          <div class="card-desc">Hendrick's gin, dry vermouth, a whisper of olive brine, and pickled sea bean garnish.
+            Ice-cold, impeccable.</div>
+          <div class="card-footer"><span class="card-price">$18.00</span><button class="add-btn"
+              onclick="addToCart('Coastal Martini',18,'🍸')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🧃</div>
+          <div class="card-name">Ocean Cooler</div>
+          <div class="card-desc">Non-alcoholic: cucumber, fresh mint, yuzu, a pinch of sea salt, and sparkling water
+            over crushed ice.</div>
+          <div class="card-footer"><span class="card-price">$8.00</span><button class="add-btn"
+              onclick="addToCart('Ocean Cooler',8,'🧃')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">🍾</div>
+          <div class="card-name">Blanc de Blancs Champagne</div>
+          <div class="card-desc">Laurent-Perrier Grand Siècle — toasty brioche, white peach, and exceptional length on
+            the palate.</div>
+          <div class="card-footer"><span class="card-price">$38.00</span><button class="add-btn"
+              onclick="addToCart('Blanc de Blancs Champagne',38,'🍾')">Add +</button></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-emoji">☕</div>
+          <div class="card-name">Earl Grey Sour</div>
+          <div class="card-desc">Cold-brew Earl Grey, Tanqueray No. Ten, honey syrup, lemon, and egg white — silky and
+            aromatic.</div>
+          <div class="card-footer"><span class="card-price">$16.00</span><button class="add-btn"
+              onclick="addToCart('Earl Grey Sour',16,'☕')">Add +</button></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-img">🌊</div>
+        <div class="about-badge">
+          <strong>37</strong>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label" style="color:var(--ecru);margin-bottom:1.5rem">Our Story</div>
+        <h2 class="about-title">A Love Letter<br><em>To The Sea</em></h2>
+        <p class="about-p">Founded in 1987 by Chef Jacques Laurent, Neptune began as a humble oyster bar on the
+          waterfront. Today it stands as a testament to decades of passion for sustainable seafood and classical
+          technique.</p>
+        <p class="about-p">Every morning our fishermen bring the finest catch directly to our kitchen — nothing frozen,
+          nothing flown in when local will do. We believe the best ingredient is one that hasn't forgotten the ocean.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-num">12</span><span class="stat-lbl">Local Fishermen</span></div>
+          <div class="stat"><span class="stat-num">3★</span><span class="stat-lbl">Michelin Stars</span></div>
+          <div class="stat"><span class="stat-num">98%</span><span class="stat-lbl">Sustainable Catch</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Zaki Al-Sammak</div>
+    <div class="footer-copy">
+      Third District in front of OHI &nbsp;·&nbsp; zakirestaurant@gmail.com<br>
+      Sat – Thur &nbsp;8:00 — 23:00
+    </div>
+    <ul class="footer-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Story</a></li>
+    </ul>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Order</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty"><span>🐡</span>Your cart is swimming empty.<br>Add something from the menu!</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-val" id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="openOrderModal()" disabled>Place Order →</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div id="formView">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Complete Your Order</h2>
+            <p class="modal-sub">Tell us where to bring the ocean to you.</p>
+          </div>
+          <button class="close-btn" onclick="closeOrderModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="order-summary-mini" id="orderSummaryMini"></div>
+          <div class="form-section">
+            <p class="form-sec-title">Personal Information</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="Jacques">
+                <span class="field-error" id="err-firstName">Required field</span>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Laurent">
+                <span class="field-error" id="err-lastName">Required field</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com">
+              <span class="field-error" id="err-email">Please enter a valid email</span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+              <span class="field-error" id="err-phone">Required field</span>
+            </div>
+          </div>
+          <div class="form-section">
+            <p class="form-sec-title">Order Details</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="orderType">Order Type</label>
+                <select id="orderType" onchange="toggleDelivery()">
+                  <option value="dine-in">Dine In</option>
+                  <option value="takeaway">Takeaway</option>
+                  <option value="delivery">Delivery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="guests">Guests</label>
+                <select id="guests">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5+ Guests</option>
+                </select>
+              </div>
+            </div>
+            <div id="deliveryFields" style="display:none">
+              <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <input type="text" id="address" placeholder="123 Ocean Drive">
+                <span class="field-error" id="err-address">Please enter your address</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input type="text" id="city" placeholder="Newport">
+                </div>
+                <div class="form-group">
+                  <label for="zip">ZIP Code</label>
+                  <input type="text" id="zip" placeholder="02840">
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="notes">Special Requests</label>
+              <textarea id="notes" placeholder="Allergies, dietary requirements, special occasions…"></textarea>
+            </div>
+          </div>
+          <button class="place-order-btn" onclick="placeOrder()">Confirm &amp; Place Order →</button>
+        </div>
+      </div>
+      <div class="success-screen" id="successView">
+        <div class="success-icon">✨</div>
+        <h2 class="success-title">Order Received</h2>
+        <p class="success-sub">Thank you, <strong id="successName">Guest</strong>.<br>Your Neptune experience is being
+          prepared. Confirmation sent to <em id="successEmail"></em>.</p>
+        <div class="order-num" id="orderNum">ORDER #000000</div><br>
+        <button class="done-btn" onclick="resetAll()">Return to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
